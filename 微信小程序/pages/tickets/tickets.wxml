@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="header">
+    <text class="title">我的订单</text>
+    <text class="subtitle">查看您的电影票</text>
+  </view>
+  
+  <view class="ticket-list" wx:if="{{tickets.length > 0}}">
+    <view class="ticket-item" wx:for="{{tickets}}" wx:key="id">
+      <view class="ticket-info">
+        <text class="movie-name">{{item.movieName}}</text>
+        <text class="cinema-name">{{item.cinemaName}}</text>
+        <view class="ticket-detail">
+          <text class="seat-info">{{item.hall}} | {{item.seatNumber}}</text>
+          <text class="show-time">{{item.showTime}}</text>
+        </view>
+      </view>
+      <view class="ticket-actions">
+        <view class="status {{item.status === '已使用' ? 'used' : ''}}">{{item.status === '已使用' ? '已使用' : '待使用'}}</view>
+        <button class="refund-btn" wx:if="{{item.status !== '已使用'}}" bindtap="refundTicket" data-id="{{item.id}}">退票</button>
+      </view>
+    </view>
+  </view>
+  
+  <view class="empty" wx:else>
+    <view class="empty-icon">🎟️</view>
+    <text class="empty-text">暂无订单</text>
+    <text class="empty-hint">快去选购电影票吧</text>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="header">
+    <text class="title">影院列表</text>
+    <text class="subtitle">选择最近的影院观看电影</text>
+  </view>
+  
+  <view class="cinema-list">
+    <view class="cinema-item" wx:for="{{cinemas}}" wx:key="id" bindtap="selectCinema" data-id="{{item.id}}">
+      <view class="cinema-main">
+        <text class="cinema-name">{{item.name}}</text>
+        <view class="cinema-tags">
+          <text class="tag">imax</text>
+          <text class="tag">4K</text>
+        </view>
+        <text class="cinema-address">{{item.address || '地址未知'}}</text>
+      </view>
+      <view class="cinema-right">
+        <view class="distance">1.2km</view>
+        <view class="arrow">></view>
+      </view>
+    </view>
+  </view>
+</view>

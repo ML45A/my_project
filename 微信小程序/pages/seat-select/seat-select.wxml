@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="screen">银幕</view>
+  
+  <view class="seat-container" wx:if="{{seats.length > 0}}">
+    <view class="seat-row" wx:for="{{seats}}" wx:for-item="row" wx:for-index="rowIndex" wx:key="rowIndex">
+      <view 
+        class="seat seat-{{row[colIndex]}}" 
+        wx:for="{{row}}" 
+        wx:for-index="colIndex"
+        wx:key="colIndex"
+        bindtap="selectSeat" 
+        data-row="{{rowIndex}}" 
+        data-col="{{colIndex}}"
+      ></view>
+    </view>
+  </view>
+  
+  <view class="loading" wx:else>
+    <text>正在加载座位...</text>
+  </view>
+  
+  <view class="legend">
+    <view class="legend-item">
+      <view class="seat seat-0"></view>
+      <text>可选</text>
+    </view>
+    <view class="legend-item">
+      <view class="seat seat-1"></view>
+      <text>已售</text>
+    </view>
+    <view class="legend-item">
+      <view class="seat seat-2"></view>
+      <text>已选</text>
+    </view>
+  </view>
+  
+  <view class="footer">
+    <view class="info">
+      <text>已选 {{selectedSeats.length}} 座</text>
+      <text class="total">¥{{totalPrice}}</text>
+    </view>
+    <button class="buy-btn" bindtap="buyTicket" disabled="{{selectedSeats.length === 0}}">确认购票</button>
+  </view>
+</view>

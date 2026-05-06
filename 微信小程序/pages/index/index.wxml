@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索电影..." bindinput="onSearchInput" value="{{searchKey}}" confirm-type="search" bindconfirm="onSearch" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+  
+  <view class="section" wx:if="{{searchKey && searchResults.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">搜索结果</text>
+    </view>
+    <scroll-view class="movie-scroll" scroll-x="true">
+      <view class="movie-card" wx:for="{{searchResults}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="card-poster" src="{{item.coverImage || defaultPoster}}" mode="aspectFill"></image>
+        <text class="card-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <view class="section" wx:if="{{!searchKey || searchResults.length === 0}}">
+    <view class="section-header">
+      <text class="section-title">正在热映</text>
+    </view>
+    <scroll-view class="movie-scroll" scroll-x="true" wx:if="{{movies.length > 0}}">
+      <view class="movie-card" wx:for="{{movies}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="card-poster" src="{{item.coverImage || defaultPoster}}" mode="aspectFill"></image>
+        <text class="card-name">{{item.name}}</text>
+        <view class="card-btn" wx:if="{{item.isPreSale}}">预售</view>
+      </view>
+    </scroll-view>
+    <view class="empty-section" wx:else>
+      <text>暂无热映电影</text>
+    </view>
+  </view>
+  
+  <view class="section" wx:if="{{expectedMovies.length > 0 && !searchKey}}">
+    <view class="section-header">
+      <text class="section-title">最受期待</text>
+    </view>
+    <scroll-view class="movie-scroll" scroll-x="true">
+      <view class="movie-card" wx:for="{{expectedMovies}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="card-poster" src="{{item.coverImage || defaultPoster}}" mode="aspectFill"></image>
+        <view class="want-watch">
+          <text class="want-count">{{item.wantWatch || 0}}</text>
+          <text class="want-text">人想看</text>
+        </view>
+        <text class="card-name">{{item.name}}</text>
+        <view class="card-btn pre-sale">预售</view>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <view class="hot-cinema" wx:if="{{cinemas.length > 0 && !searchKey}}">
+    <view class="section-header">
+      <text class="section-title">附近影院</text>
+      <text class="section-more" bindtap="goToCinema">更多 ></text>
+    </view>
+    <view class="cinema-list">
+      <view class="cinema-item" wx:for="{{cinemas}}" wx:key="id" bindtap="goToCinema" data-id="{{item.id}}">
+        <view class="cinema-main">
+          <text class="cinema-name">{{item.name}}</text>
+          <text class="cinema-address">{{item.address}}</text>
+        </view>
+        <view class="cinema-arrow">></view>
+      </view>
+    </view>
+  </view>
+</view>

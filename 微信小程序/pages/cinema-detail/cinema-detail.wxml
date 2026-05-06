@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="header">
+    <image class="cinema-avatar" src="{{cinema.avatar || defaultAvatar}}" mode="aspectFill"></image>
+    <view class="cinema-info">
+      <text class="cinema-name">{{cinema.name}}</text>
+      <view class="cinema-tags">
+        <text class="tag">IMAX</text>
+        <text class="tag">4K</text>
+        <text class="tag">3D</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">影院地址</text>
+    <view class="address-box">
+      <text class="address-icon">📍</text>
+      <text class="address-text">{{cinema.address || '地址未知'}}</text>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">选择电影</text>
+    <scroll-view class="movie-scroll" scroll-x="true" wx:if="{{movies.length > 0}}">
+      <view 
+        class="movie-card {{selectedMovieId === item.id ? 'active' : ''}}" 
+        wx:for="{{movies}}" 
+        wx:key="id" 
+        bindtap="selectMovie" 
+        data-id="{{item.id}}"
+      >
+        <image class="card-poster" src="{{item.coverImage || defaultPoster}}" mode="aspectFill"></image>
+        <text class="card-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+    <view class="empty" wx:else>
+      <text>暂无放映场次</text>
+    </view>
+  </view>
+  
+  <view class="section" wx:if="{{selectedMovieId && filteredSchedules.length > 0}}">
+    <text class="section-title">放映场次</text>
+    <view class="schedule-list">
+      <view class="schedule-item" wx:for="{{filteredSchedules}}" wx:key="id" bindtap="goToSeat" data-id="{{item.id}}">
+        <view class="schedule-time">
+          <text class="time">{{item.showTime}}</text>
+          <text class="hall">{{item.hall}}</text>
+        </view>
+        <view class="schedule-right">
+          <text class="price">¥{{item.price}}</text>
+          <view class="buy-btn">购票</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="no-schedule" wx:if="{{selectedMovieId && filteredSchedules.length === 0}}">
+    <text>该电影暂无场次</text>
+  </view>
+  
+  <view class="section comment-section">
+    <text class="section-title">影院评价</text>
+    
+    <view class="comment-form" wx:if="{{isLoggedIn}}">
+      <textarea class="comment-input" placeholder="写下你对影院的评价..." bindinput="onCommentInput" value="{{commentContent}}" />
+      <view class="comment-rating">
+        <text>评分：</text>
+        <view class="stars">
+          <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{commentRating >= item ? 'active' : ''}}" bindtap="setRating" data-rating="{{item}}">★</text>
+        </view>
+      </view>
+      <button class="comment-btn" bindtap="submitCinemaComment">发表评论</button>
+    </view>
+    <view class="login-tip" wx:else>
+      <text>登录后可以发表评价</text>
+      <button size="mini" bindtap="goToLogin">去登录</button>
+    </view>
+    
+    <view class="comment-list" wx:if="{{comments.length > 0}}">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <view class="comment-header">
+          <image class="comment-avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill"></image>
+          <text class="comment-user">{{item.username || '用户'}}</text>
+          <view class="comment-stars">
+            <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star-small {{item <= item.rating ? 'active' : ''}}">★</text>
+          </view>
+        </view>
+        <text class="comment-content">{{item.content}}</text>
+        <text class="comment-time">{{item.createTime}}</text>
+      </view>
+    </view>
+    <view class="empty-comments" wx:else>
+      <text>暂无评价，快来抢沙发吧</text>
+    </view>
+  </view>
+</view>

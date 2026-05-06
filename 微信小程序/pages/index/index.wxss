@@ -1,0 +1,171 @@
+.container {
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 30rpx;
+  background: #fff;
+}
+
+.search-input {
+  flex: 1;
+  height: 64rpx;
+  background: #f5f5f5;
+  border-radius: 32rpx 0 0 32rpx;
+  padding: 0 24rpx;
+  font-size: 26rpx;
+}
+
+.search-btn {
+  height: 64rpx;
+  padding: 0 30rpx;
+  background: #ff6600;
+  color: #fff;
+  border-radius: 0 32rpx 32rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+}
+
+.section {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.movie-scroll {
+  white-space: nowrap;
+  width: 100%;
+}
+
+.movie-card {
+  display: inline-block;
+  width: 180rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+}
+
+.movie-card:last-child {
+  margin-right: 0;
+}
+
+.card-poster {
+  width: 180rpx;
+  height: 240rpx;
+  border-radius: 12rpx;
+  background: #eee;
+}
+
+.card-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-top: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-btn {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: #ff6600;
+  color: #fff;
+  font-size: 20rpx;
+  border-radius: 8rpx;
+  margin-top: 8rpx;
+}
+
+.card-btn.pre-sale {
+  background: #ff9900;
+}
+
+.want-watch {
+  display: flex;
+  align-items: baseline;
+  margin-top: 8rpx;
+}
+
+.want-count {
+  font-size: 24rpx;
+  color: #ff9900;
+  font-weight: bold;
+}
+
+.want-text {
+  font-size: 20rpx;
+  color: #999;
+  margin-left: 4rpx;
+}
+
+.empty-section {
+  padding: 60rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.hot-cinema {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+
+.cinema-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.cinema-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+}
+
+.cinema-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.cinema-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.cinema-address {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.cinema-arrow {
+  font-size: 28rpx;
+  color: #ccc;
+}

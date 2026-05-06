@@ -1,0 +1,1 @@
+mysql -u root -p123456 -e "USE movie_ticket; UPDATE cinema SET avatar = REPLACE(avatar, '/movies/', '/cinemas/'); SELECT id, name, avatar FROM cinema;"

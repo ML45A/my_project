@@ -1,0 +1,93 @@
+<view class="container">
+  <view class="header">
+    <image class="poster" src="{{movie.coverImage || defaultPoster}}" mode="aspectFill"></image>
+    <view class="info">
+      <text class="name">{{movie.name}}</text>
+      <text class="desc">{{movie.actors || '未知主演'}}</text>
+      <view class="rating" wx:if="{{movie.wantWatch}}">
+        <text class="score">{{movie.wantWatch}}</text>
+        <text class="label">人想看</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">剧情简介</text>
+    <text class="synopsis">{{movie.description || '暂无简介'}}</text>
+  </view>
+  
+  <view class="section">
+    <text class="section-title">选择影院</text>
+    <view class="cinema-list">
+      <view 
+        class="cinema-item {{selectedCinemaId === item.id ? 'active' : ''}}" 
+        wx:for="{{cinemas}}" 
+        wx:key="id" 
+        bindtap="selectCinema" 
+        data-id="{{item.id}}"
+      >
+        <view class="cinema-info">
+          <text class="cinema-name">{{item.name}}</text>
+          <text class="cinema-address">{{item.address || '地址未知'}}</text>
+        </view>
+        <view class="check-icon" wx:if="{{selectedCinemaId === item.id}}">✓</view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section" wx:if="{{schedules.length > 0}}">
+    <text class="section-title">场次选择</text>
+    <view class="schedule-list">
+      <view class="schedule-item" wx:for="{{schedules}}" wx:key="id" bindtap="goToSeat" data-id="{{item.id}}">
+        <view class="schedule-time">
+          <text class="time">{{item.showTime}}</text>
+          <text class="hall">{{item.hall}}</text>
+        </view>
+        <view class="schedule-right">
+          <text class="price">¥{{item.price}}</text>
+          <view class="buy-btn">购票</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="no-schedule" wx:if="{{selectedCinemaId && schedules.length === 0 && movie.id}}">
+    <text>暂无可购票场次</text>
+  </view>
+  
+  <view class="section comment-section">
+    <text class="section-title">评论</text>
+    
+    <view class="comment-form" wx:if="{{isLoggedIn}}">
+      <textarea class="comment-input" placeholder="写下你的评论..." bindinput="onCommentInput" value="{{commentContent}}" />
+      <view class="comment-rating">
+        <text>评分：</text>
+        <view class="stars">
+          <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{commentRating >= item ? 'active' : ''}}" bindtap="setRating" data-rating="{{item}}">★</text>
+        </view>
+      </view>
+      <button class="comment-btn" bindtap="submitComment" loading="{{commentLoading}}">发表评论</button>
+    </view>
+    <view class="login-tip" wx:else>
+      <text>登录后可以发表评论</text>
+      <button size="mini" bindtap="goToLogin">去登录</button>
+    </view>
+    
+    <view class="comment-list" wx:if="{{comments.length > 0}}">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <view class="comment-header">
+          <image class="comment-avatar" src="{{item.avatar || defaultAvatar}}" mode="aspectFill"></image>
+          <text class="comment-user">{{item.username || '用户'}}</text>
+          <view class="comment-stars">
+            <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star-small {{item <= item.rating ? 'active' : ''}}">★</text>
+          </view>
+        </view>
+        <text class="comment-content">{{item.content}}</text>
+        <text class="comment-time">{{item.createTime}}</text>
+      </view>
+    </view>
+    <view class="empty-comments" wx:else>
+      <text>暂无评论，快来抢沙发吧</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,1 @@
+mysql -u root -p123456 -e "USE movie_ticket; CREATE TABLE IF NOT EXISTS hall (id BIGINT NOT NULL AUTO_INCREMENT, cinema_id BIGINT NOT NULL, name VARCHAR(50) NOT NULL, seats INT NOT NULL, type VARCHAR(20) DEFAULT 'NORMAL', price DECIMAL(10,2) DEFAULT 50, PRIMARY KEY (id), KEY idx_cinema_id (cinema_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;"

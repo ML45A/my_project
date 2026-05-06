@@ -1,0 +1,110 @@
+.container {
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 30rpx;
+  background: #fff;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.ticket-list {
+  padding: 20rpx;
+}
+
+.ticket-item {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.ticket-info {
+  flex: 1;
+}
+
+.movie-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.cinema-name {
+  font-size: 26rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+.ticket-detail {
+  margin-top: 12rpx;
+}
+
+.seat-info, .show-time {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.ticket-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.status {
+  font-size: 26rpx;
+  color: #52c41a;
+  font-weight: bold;
+}
+
+.status.used {
+  color: #999;
+}
+
+.refund-btn {
+  font-size: 24rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6600 0%, #ff8800 100%);
+  padding: 12rpx 24rpx;
+  border-radius: 30rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #333;
+  margin-top: 20rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 12rpx;
+}

@@ -1,0 +1,94 @@
+:root {
+  /* === Cinema Editorial Design System === */
+
+  /* Primary — Cinema Curtain Crimson */
+  --color-primary: #C41E3A;
+  --color-primary-light: #E8576B;
+  --color-primary-dark: #8B0000;
+
+  /* Accent — Ticket Gold */
+  --color-accent: #D4A574;
+  --color-accent-light: #E8CC9A;
+  --color-accent-dark: #A0784C;
+
+  /* Semantic Colors */
+  --color-success: #2D8B4E;
+  --color-warning: #D4782F;
+  --color-error: #C41E3A;
+  --color-info: #5B7FA5;
+
+  /* Background — Deep Charcoal */
+  --color-background: #1A1A1A;
+  --color-surface: #252525;
+  --color-surface-dark: #141414;
+
+  /* Text — Cream / Warm White */
+  --color-foreground: #F5F0EB;
+  --color-foreground-light: #E0D8CF;
+  --color-muted: #2E2E2E;
+  --color-text-light: #8A8279;
+
+  /* Border Colors */
+  --color-border: rgba(245, 240, 235, 0.12);
+  --color-border-light: rgba(245, 240, 235, 0.2);
+
+  /* Effects */
+  --color-ring: #C41E3A;
+  --color-ring-light: #E8576B;
+
+  /* Typography — Editorial Pairing */
+  --font-display: 'DM Serif Display', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+  --font-body: 'Source Serif 4', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* Spacing Scale */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Animation Timings */
+  --animation-fast: 150ms;
+  --animation-normal: 200ms;
+  --animation-slow: 300ms;
+  --animation-glacial: 600ms;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #8B0000 0%, #C41E3A 50%, #E8576B 100%);
+  --gradient-accent: linear-gradient(135deg, #A0784C 0%, #D4A574 50%, #E8CC9A 100%);
+  --gradient-dark: linear-gradient(180deg, #1A1A1A 0%, #252525 50%, #141414 100%);
+}
+
+[data-theme='dark'] {
+  --color-background: #1A1A1A;
+  --color-surface: #252525;
+  --color-surface-dark: #141414;
+  --color-foreground: #F5F0EB;
+  --color-foreground-light: #E0D8CF;
+  --color-muted: #2E2E2E;
+  --color-text-light: #8A8279;
+  --color-border: rgba(245, 240, 235, 0.12);
+  --color-border-light: rgba(245, 240, 235, 0.2);
+}
